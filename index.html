@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crypt Design and Vision</title>
+<title>CDAVI</title>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -245,6 +245,7 @@ footer{background:rgba(5,5,7,.75);color:var(--mu);border-color:var(--ln)}
 .ed{background:rgba(255,255,255,.06);color:var(--tx);border-color:rgba(124,92,255,.35)}
 #cur{background:radial-gradient(circle,rgba(124,92,255,.18),transparent 68%)}
 </style>
+<style>.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}.pc{padding:24px}.px{font-size:3rem;letter-spacing:-.04em;margin:8px 0}.pm{font-size:.9rem}.pc .btn{margin-top:10px}#est{margin-top:28px;display:grid;gap:14px;max-width:560px}#est label{display:grid;gap:6px}#est .ck{display:flex;align-items:center;gap:10px}#est input[type=number],#est select{padding:12px;border-radius:10px;border:1px solid var(--ln)}#eR{font-size:1.25rem;line-height:1.6}</style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -252,11 +253,11 @@ footer{background:rgba(5,5,7,.75);color:var(--mu);border-color:var(--ln)}
 <div id="intro" role="status"><div class="ir"><i></i><i></i><i></i><b>C</b></div><p id="ipt">INITIALISATION DU STUDIO HOLOGRAPHIQUE</p><div class="ib"><u id="ibar"></u></div><button id="igo">Passer</button></div>
 
 <header><div class="wrap nav">
-<a class="logo" href="#top"><i>C</i>Crypt Design and Vision</a>
-<nav class="links" aria-label="Menu principal"><a href="#atouts">Atouts</a><a href="#process">Méthode</a><a href="#realisations">Réalisations</a><a href="#demande">Ma demande</a><a href="#faq">Questions</a></nav>
+<a class="logo" href="#top"><i>CD</i>CDAVI</a>
+<nav class="links" aria-label="Menu principal"><a href="#atouts">Atouts</a><a href="#process">Méthode</a><a href="#realisations">Réalisations</a><a href="#tarifs">Tarifs</a><a href="#demande">Ma demande</a><a href="#faq">Questions</a></nav>
 <div class="tools"><button class="btn" data-go="demande">Faire une demande</button><button class="ic" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button></div>
 </div>
-<nav id="menu" aria-label="Menu mobile"><a href="#atouts">Atouts</a><a href="#process">Méthode</a><a href="#realisations">Réalisations</a><a href="#demande">Ma demande</a><a href="#faq">Questions</a></nav>
+<nav id="menu" aria-label="Menu mobile"><a href="#atouts">Atouts</a><a href="#process">Méthode</a><a href="#realisations">Réalisations</a><a href="#tarifs">Tarifs</a><a href="#demande">Ma demande</a><a href="#faq">Questions</a></nav>
 </header>
 
 <main id="top">
@@ -296,6 +297,17 @@ footer{background:rgba(5,5,7,.75);color:var(--mu);border-color:var(--ln)}
 <div class="grid" id="grid"></div>
 </div></section>
 
+<section id="tarifs"><div class="wrap"><h2>Nos tarifs</h2><p>Un prix par site, plus des options selon vos besoins.</p><div class="pg"><div class="card pc"><h3>Site de base</h3><div class="px">50 $</div><p>Un site simple, qui va à l’essentiel.</p><p class="pm">Modification : <b>5 $/mois</b></p><button type="button" class="btn o" data-pick="50">Estimer</button></div><div class="card pc"><h3>Site moyen</h3><div class="px">100 $</div><p>Plusieurs pages et plus de soin, sans immersion ni animation.</p><p class="pm">Modification : <b>10 $/mois</b></p><button type="button" class="btn o" data-pick="100">Estimer</button></div><div class="card pc"><h3>Site avancé</h3><div class="px">250 $</div><p>Une expérience immersive de base.</p><p class="pm">Modification : <b>25 $/mois</b></p><button type="button" class="btn o" data-pick="250">Estimer</button></div><div class="card pc"><h3>Site très avancé</h3><div class="px">350 $</div><p>Une immersion avancée et professionnelle.</p><p class="pm">Modification : <b>50 $/mois</b></p><button type="button" class="btn o" data-pick="350">Estimer</button></div></div>
+<div class="pg"><div class="card pc"><h3>Personnalisation</h3><p><b>De 10 à 50 $</b>, selon ce que vous demandez.</p></div>
+<div class="card pc"><h3>Vidéo</h3><p><b>2 $ par minute</b>, plus les frais de personnalisation.</p></div>
+<div class="card pc"><h3>Abonnement modification <small>(optionnel)</small></h3><p>Pour la maintenance et les changements : <b>5, 10, 25 ou 50 $/mois</b> selon le niveau du site.</p></div>
+<div class="card pc"><h3>Abonnement complet <small>(optionnel)</small></h3><p>Tous nos services, selon l’usage : <b>15, 30, 50 ou 80 $/mois</b>.</p></div></div>
+<div class="card pc" id="est"><h3>Estimez votre budget</h3>
+<label>Site<select id="eS"><option value="0">Aucun (vidéo seule)</option><option value="50" selected>Base : 50 $</option><option value="100">Moyen : 100 $</option><option value="250">Avancé : 250 $</option><option value="350">Très avancé : 350 $</option></select></label>
+<label>Minutes de vidéo<input id="eV" type="number" min="0" step="1" value="0"></label>
+<label class="ck"><input id="eP" type="checkbox"> Avec personnalisation</label>
+<label>Abonnement (optionnel)<select id="eA"><option value="0">Aucun</option><option value="m">Modification (selon le site)</option><option value="15">Complet, usage léger : 15 $</option><option value="30">Complet, usage régulier : 30 $</option><option value="50">Complet, usage soutenu : 50 $</option><option value="80">Complet, usage intensif : 80 $</option></select></label>
+<output id="eR" aria-live="polite"></output></div></div></section>
 <section id="demande"><div class="wrap">
 <div class="head"><span class="eb">04 · Demande</span><h2>Votre demande</h2><p>Décrivez votre projet, puis suivez-le avec votre code. Tu peux aussi écrire ou dessiner sur les hologrammes de l'accueil et les joindre ici.</p></div>
 <div class="two">
@@ -329,7 +341,7 @@ footer{background:rgba(5,5,7,.75);color:var(--mu);border-color:var(--ln)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Crypt Design and Vision. Tous droits réservés.</span><button id="bAdmin">Espace équipe</button></div></footer>
+<footer><div class="wrap"><span>© 2026 CDAVI. Tous droits réservés.</span><button id="bAdmin">Espace équipe</button></div></footer>
 
 <dialog id="dAdmin" aria-labelledby="ta"><div class="stack">
 <h2 id="ta" style="font-size:1.5rem">Espace équipe</h2>
@@ -472,7 +484,7 @@ var cv=$("pt"),x=cv.getContext("2d"),W=0,H=0,cx=0,cy=0,S=250,N=0,mob=false,P=[],
 var names=["Nom","Écran","Globe","ADN"],bar=document.createElement("div");bar.className="shp";
 names.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){go(i)};bar.appendChild(b)});HERO.appendChild(bar);
 function word(){var o=document.createElement("canvas");o.width=600;o.height=460;var g=o.getContext("2d");g.textAlign="center";g.textBaseline="middle";g.fillStyle="#000";
-["CRYPT","DESIGN","VISION"].forEach(function(w,i){g.font="800 130px Sora,Arial,sans-serif";g.fillText(w,300,90+i*140,570)});
+g.font="800 180px Sora,Arial,sans-serif";g.fillText("CDAVI",300,230,570);
 var d=g.getImageData(0,0,600,460).data,a=[];for(var y=0;y<460;y+=3)for(var X=0;X<600;X+=3)if(d[(y*600+X)*4+3]>128)a.push([(X-300)/290,(y-230)/290,0]);
 a.sort(function(){return Math.random()-.5});var r=[];for(var i=0;i<N;i++){var q=a[i%a.length];r.push([q[0]+rnd(-.004,.004),q[1]+rnd(-.004,.004),rnd(-.05,.05)])}return r}
 function make(f){var r=[];for(var i=0;i<N;i++)r.push(f(i,(i+.5)/N));return r}
@@ -487,7 +499,7 @@ function boom(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()
 function go(n,quiet){cur=n;var T=target(n),now=performance.now();t0=now;auto=now+9000;
 Q("button",bar).forEach(function(b,i){b.className=i==n?"on":""});
 P.forEach(function(p,i){p.t=T[i];var a=rnd(0,6.283),f=rnd(.02,.11);p.vx=Math.cos(a)*f;p.vy=Math.sin(a)*f;p.vz=rnd(-.08,.08);
-p.d=650+(n==0?(Math.floor((T[i][1]+.8)/.483)*620+(T[i][0]+1)*300):(T[i][1]+1)*550)});
+p.d=650+(n==0?(T[i][0]+1)*900:(T[i][1]+1)*550)});
 if(!quiet)boom();if(RM){P.forEach(function(p){p.x=p.t[0];p.y=p.t[1];p.z=p.t[2]});draw(now)}}
 function size(){var d=Math.min(devicePixelRatio||1,2);W=HERO.clientWidth;mob=W<860;fitHero();H=HERO.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
 var m=mobM();S=mob?Math.min(W*.43,230):Math.min(W*.22,H*.36,330);cx=mob?W/2:W*.72;cy=mob?m.top-m.S*1.8+S*.8:H*.47;
@@ -549,5 +561,10 @@ function loop(t){if(!document.hidden)draw(t);requestAnimationFrame(loop)}
 if(RM){draw(0);addEventListener("scroll",function(){draw(0)},{passive:true})}else requestAnimationFrame(loop);
 })();
 </script>
+<script>(function(){var g=function(i){return document.getElementById(i)},M={0:0,50:5,100:10,250:25,350:50};
+function f(){var site=+g("eS").value,v=Math.max(0,+g("eV").value||0),base=site+2*v,p=g("eP").checked&&base>0,a=g("eA").value,m=a=="m"?M[site]:+a;
+g("eR").textContent="À payer : "+(p?"de "+(base+10)+" à "+(base+50):base)+" $"+(m?" + "+m+" $/mois":"")}
+["eS","eV","eP","eA"].forEach(function(i){g(i).addEventListener("input",f)});
+document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){g("eS").value=b.dataset.pick;f();g("est").scrollIntoView({behavior:"smooth",block:"center"})}});f()})();</script>
 </body>
 </html>
