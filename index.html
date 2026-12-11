@@ -386,9 +386,35 @@ gallery();
 function newCode(){var a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];return "CDV-"+s}
 function skState(){$("skN").hidden=!SKETCH}
 $("skX").onclick=function(){SKETCH="";skState()};
-$("fNew").onsubmit=function(e){e.preventDefault();var f=e.target,d=new FormData(f),o=load(),c=newCode();
-o[c]={code:c,name:d.get("name"),company:d.get("company"),email:d.get("email"),phone:d.get("phone"),kind:d.get("kind"),purpose:d.get("purpose"),features:d.getAll("feat"),details:d.get("details"),deadline:d.get("deadline"),budget:d.get("budget"),sketch:SKETCH,status:"recue",delivery:"",created:new Date().toISOString()};
-save(o);SKETCH="";skState();f.reset();f.hidden=true;$("done").hidden=false;$("doneCode").textContent=c;toast("Demande envoyée")};
+$("fNew").onsubmit=async function(e){
+ e.preventDefault();
+ var f=e.target,d=new FormData(f),btn=f.querySelector('[type="submit"]');
+ var payload={
+  name:String(d.get("name")||"").trim(),
+  company:String(d.get("company")||"").trim(),
+  email:String(d.get("email")||"").trim(),
+  phone:String(d.get("phone")||"").trim(),
+  kind:String(d.get("kind")||""),
+  purpose:String(d.get("purpose")||"").trim(),
+  features:d.getAll("feat"),
+  details:String(d.get("details")||"").trim(),
+  deadline:String(d.get("deadline")||""),
+  budget:String(d.get("budget")||"").trim(),
+  sketch:SKETCH||""
+ };
+ if(btn){btn.disabled=true;btn.dataset.original=btn.textContent;btn.textContent="Envoi…"}
+ try{
+  var response=await fetch("https://manageink.onrender.com/api/public/crypt-dv/requests",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"
+  });
+  var result=await response.json().catch(function(){return {}});
+  if(!response.ok)throw new Error(result.detail||"La demande n'a pas pu être envoyée. Réessayez.");
+  SKETCH="";skState();f.reset();f.hidden=true;$("done").hidden=false;
+  $("doneCode").textContent=result.request_code;
+  toast("Demande enregistrée. Notification e-mail : "+(result.notification==="sent"?"envoyée":"en attente"));
+ }catch(err){toast(err.message||"Erreur de connexion. Réessayez.");}
+ finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.original||"Envoyer la demande"}}
+};
 $("again").onclick=function(){$("done").hidden=true;$("fNew").hidden=false};
 $("copy").onclick=function(){var c=$("doneCode").textContent;try{navigator.clipboard.writeText(c).then(function(){toast("Code copié")},function(){toast("Copiez le code à la main")})}catch(e){toast("Copiez le code à la main")}};
 
@@ -396,7 +422,18 @@ $("copy").onclick=function(){var c=$("doneCode").textContent;try{navigator.clipb
 function timeline(r){var i=STEPS.map(function(s){return s[0]}).indexOf(r.status);
 var h='<p style="margin:0 0 12px"><b>'+esc(r.company)+'</b><br><span class="note">'+esc(r.kind)+'</span></p><ul class="tl">'+STEPS.map(function(s,k){return '<li class="'+(k<i||i==3?"d":k==i?"c":"")+'">'+s[1]+'</li>'}).join("")+'</ul>';
 var u=safeUrl(r.delivery);if(r.status=="livree"&&u)h+='<p style="margin:16px 0 0"><a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">Ouvrir mon site</a></p>';return h}
-function track(){var c=$("trackIn").value.trim().toUpperCase(),r=load()[c];$("eTrack").hidden=!!r;$("trackOut").innerHTML=r?timeline(r):"";if(!r)$("eTrack").textContent=c?"Aucune demande avec ce code. Vérifiez-le et réessayez.":"Entrez votre code de suivi."}
+async function track(){
+ var c=$("trackIn").value.trim().toUpperCase();
+ $("eTrack").hidden=true;$("trackOut").innerHTML="";
+ if(!c){$("eTrack").hidden=false;$("eTrack").textContent="Entrez votre code de suivi.";return}
+ try{
+  var response=await fetch("https://manageink.onrender.com/api/public/crypt-dv/requests/"+encodeURIComponent(c),{cache:"no-store"});
+  var r=await response.json().catch(function(){return {}});
+  if(!response.ok)throw new Error(r.detail||"Demande introuvable.");
+  var labels={"recue":"Demande reçue","analyse":"Analyse du besoin","devis":"Devis en préparation","validation":"En attente de validation","production":"En production","livree":"Livrée"};
+  $("trackOut").innerHTML='<p><b>'+esc(r.company)+'</b><br><span class="note">'+esc(r.kind)+'</span></p><p class="note">'+esc(labels[r.status]||"Demande enregistrée")+'</p>';
+ }catch(err){$("eTrack").hidden=false;$("eTrack").textContent=err.message||"Aucune demande avec ce code."}
+}
 $("trackGo").onclick=track;$("trackIn").onkeydown=function(e){if(e.key=="Enter")track()};
 
 /* ---------- équipe ---------- */
